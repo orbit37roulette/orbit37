@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ab:hover{border-color:var(--mute)}
 .ab:disabled{opacity:.4;cursor:default}
 .ab,.brand{white-space:nowrap}
-@media(max-width:520px){.brand small{display:none}.ab{padding:0 12px}}
+@media(max-width:520px){.brand{flex-wrap:wrap;row-gap:0}.brand small{flex-basis:100%;padding-left:40px;font-size:13px;line-height:1.2}.ab{padding:0 12px}}
 </style>
 <style>:root{--bg:#0b2a22;--card:#103529;--line:#1d4a3b;--ink:#f3ecdd;--mute:#9fb8ac;--acc:#ff6b5b}
 #loginv{min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 0%,#14463a 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;padding:24px}
