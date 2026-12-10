@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Orbit 37">
+<link rel="icon" href="icon-192.png">
+<title>Orbit 37</title>
+<meta name="claude:search" content="Orbit 37: Avrupa ruleti için tur takip paneli. Kullanıcı gelen sayıyı sayı tablosundan seçer; yuvarlak çark üzerinde 17 sayılık bir bölge ve merkez sayı gösterilir, isabet oranı, seri ve geçmiş tutulur. Koyu yeşil çuha zemin, fildişi yazı ve mercan vurgulu bir kontrol paneli.">
+<style>@font-face{font-family:Outfit;font-weight:400;src:url(fonts/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Outfit;font-weight:400;src:url(fonts/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Outfit;font-weight:800;src:url(fonts/outfit-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Outfit;font-weight:800;src:url(fonts/outfit-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+/* VOICE: sakin, kendinden emin bir masa paneli; gürültü yok.
+   IDEA: kumarhane masasındaki krupiye ekranı / çuha üstüne basılmış çark.
+   PICTURE: tam daire çark, 19'luk bölge dış halkada mercan yay, merkez cep vurgulu.
+   COLOUR and TYPE: çuha yeşili zemin, fildişi yazı, mercan vurgu; Outfit.
+   LAYOUT: solda çark + istatistik, sağda sayı tablosu; dar ekranda alt alta. */
+:root{color-scheme:dark;--bg:#0b2a22;--card:#103529;--line:#1d4a3b;--ink:#f3ecdd;--mute:#9fb8ac;--acc:#ff6b5b;--red:#c8322f;--blk:#151a18;--grn:#16835a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 90% at 30% 0%,#14463a 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;max-width:600px;margin:0 auto;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.2px}
+.brand svg{width:30px;height:30px}
+.brand small{font-weight:400;color:var(--mute);font-size:14px}
+.acts{display:flex;gap:8px}
+.ab{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.ab:hover{border-color:var(--mute)}
+.ab:disabled{opacity:.4;cursor:default}
+.ab,.brand{white-space:nowrap}
+@media(max-width:520px){.brand small{display:none}.ab{padding:0 12px}}
+</style>
+<style>:root{--bg:#0b2a22;--card:#103529;--line:#1d4a3b;--ink:#f3ecdd;--mute:#9fb8ac;--acc:#ff6b5b}
+#loginv{min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 0%,#14463a 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;padding:24px}
+#loginv form{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;display:grid;gap:16px}
+#loginv .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px;justify-content:center;margin-bottom:4px}
+#loginv .brand svg{width:40px;height:40px}
+#loginv p.sub{margin:-8px 0 8px;text-align:center;color:var(--mute)}
+#loginv label{display:grid;gap:6px;font-weight:600;font-size:14px}
+#loginv input,#loginv textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b2a22;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+#loginv textarea{resize:none;height:110px;font-size:16px;word-break:break-all}
+#loginv input:focus,#loginv textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+#loginv button{height:48px;border:0;border-radius:10px;background:var(--acc);color:#2a0d09;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+#loginv button:disabled{opacity:.6}
+#loginv button.sec{background:#1d4a3b;color:var(--ink)}
+#loginv .err{min-height:22px;margin:0;color:var(--acc);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style>
+<div id="loginv" hidden><form id="f">
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f3ecdd" stroke-width="2"/><path d="M15 2a13 13 0 0 1 12.4 9" fill="none" stroke="#ff6b5b" stroke-width="4"/><circle cx="15" cy="15" r="4" fill="#ff6b5b"/></svg>Orbit 37</div>
+  <p class="sub">Devam etmek için giriş yap</p>
+  <label>Kullanıcı adı<input id="u" autocomplete="username" required></label>
+  <label>Lisans anahtarı<textarea id="k" spellcheck="false" required></textarea></label>
+  <p class="err" id="e" role="alert"></p>
+  <button id="b" type="submit">Giriş yap</button>
+  <button id="r" type="button" class="sec" hidden>Tekrar dene</button>
+</form></div>
+<div id="appv" hidden>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#f3ecdd" stroke-width="2"/><path d="M15 2a13 13 0 0 1 12.4 9" fill="none" stroke="#ff6b5b" stroke-width="4"/><circle cx="15" cy="15" r="4" fill="#ff6b5b"/></svg>
+    Orbit 37 <small id="lt">Tur takip paneli</small>
+  </div>
+  <div class="acts">
+    <button class="ab" id="undo" type="button">Geri al</button>
+    <button class="ab" id="reset" type="button">Sıfırla</button>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:20px;max-width:600px;margin:0 auto}
+.wheelbox{display:grid;gap:18px;align-content:start}
+.fig{position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pk{transition:opacity .25s}
+.hub{font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.1;white-space:nowrap}
+.st span{color:var(--mute);font-size:13px}
+</style>
+<main class="main">
+  <section class="wheelbox" aria-label="Çark">
+    <div class="fig"><svg id="wheel" viewBox="-200 -200 400 400" role="img" aria-label="Avrupa ruleti çarkı ve aktif bölge"></svg></div>
+    <div class="stats">
+      <div class="st"><b id="sTur">0</b><span>Tur</span></div>
+      <div class="st"><b id="sHit">–</b><span>İsabet oranı</span></div>
+      <div class="st"><b id="sSeri">–</b><span>Seri</span></div>
+    </div>
+  </section>
+
+<style>
+.side{display:grid;gap:18px;align-content:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{margin:0 0 12px;font-size:17px;font-weight:600}
+.panel h2 em{font-style:normal;color:var(--mute);font-weight:400;font-size:14px}
+.grid{display:grid;grid-template-columns:52px repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,44px);gap:4px}
+.cell{border:0;border-radius:7px;font-weight:600;font-size:15px;transition:transform .08s,filter .15s}
+.cell:hover{filter:brightness(1.25)}
+.cell:active{transform:scale(.94)}
+.cell.r{background:var(--red)}.cell.b{background:var(--blk)}.cell.z{background:var(--grn);grid-row:1/4}
+.cell.in{box-shadow:inset 0 0 0 2px var(--acc)}
+.hist{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.chip{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px}
+.chip.r{background:var(--red)}.chip.b{background:var(--blk);box-shadow:inset 0 0 0 1px #2c3a35}.chip.z{background:var(--grn)}
+.chip i{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;font:700 9px/14px Outfit,sans-serif;text-align:center;font-style:normal;color:#0b2a22}
+.chip i.W{background:#7fe0a8}.chip i.L{background:var(--acc)}
+.empty{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:520px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:44px}.cell.z{grid-row:auto;grid-column:1/-1}.cell{order:var(--o)}}
+</style>
+  <section class="side">
+    <div class="panel">
+      <h2>Gelen sayı <em>— gelen sayıya dokun</em></h2>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="panel">
+      <h2>Geçmiş <em id="hcount"></em></h2>
+      <div class="hist" id="hist"><p class="empty">Henüz tur yok.</p></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+{
+const W=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const cls=n=>n===0?'z':RED.has(n)?'r':'b';
+const fill=n=>n===0?'#16835a':RED.has(n)?'#c8322f':'#151a18';
+const $=id=>document.getElementById(id);
+const zone=c=>{const i=W.indexOf(c);return new Set(Array.from({length:17},(_,k)=>W[(i-8+k+37)%37]))};
+const STEP=360/37,rad=d=>(d-90)*Math.PI/180;
+const pt=(r,d)=>[(r*Math.cos(rad(d))).toFixed(2),(r*Math.sin(rad(d))).toFixed(2)];
+const seg=(r1,r2,a,b)=>{const[x1,y1]=pt(r2,a),[x2,y2]=pt(r2,b),[x3,y3]=pt(r1,b),[x4,y4]=pt(r1,a),l=b-a>180?1:0;return `M${x1} ${y1}A${r2} ${r2} 0 ${l} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${l} 0 ${x4} ${y4}Z`};
+
+// Static wheel: pockets, numbers, bowl. Rotated so the active centre can sit at the top.
+$('wheel').innerHTML=`
+<circle r="196" fill="#071f19"/>
+<path id="arc" fill="#ff6b5b" opacity="0"/>
+<g id="rot" style="transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-origin:0 0">
+${W.map((n,i)=>{const a=i*STEP-STEP/2,b=a+STEP,[tx,ty]=pt(158,i*STEP);
+ return `<path class="pk" id="k${n}" d="${seg(140,178,a,b)}" fill="${fill(n)}" stroke="#0b2a22" stroke-width="1.2"/>
+ <text x="${tx}" y="${ty}" fill="#f3ecdd" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="central" transform="rotate(${i*STEP} ${tx} ${ty})">${n}</text>`}).join('')}
+</g>
+<circle r="138" fill="#0e3328" stroke="#1d4a3b"/>
+<circle r="104" fill="none" stroke="#1d4a3b" stroke-dasharray="2 6"/>
+<path d="M0 -198 l-9 -0 l9 16 l9 -16z" fill="#f3ecdd" transform="translate(0 4)"/>
+<text id="hubL" y="-34" fill="#9fb8ac" font-size="15" text-anchor="middle">Bölge merkezi</text>
+<text id="hubN" class="hub" y="20" fill="#f3ecdd" font-size="64" text-anchor="middle">–</text>
+<text id="hubS" y="58" fill="#9fb8ac" font-size="14" text-anchor="middle">İlk sayıyı gir</text>`;
+$('arc').setAttribute('d',seg(178,190,-8.5*STEP,8.5*STEP));
+
+$('grid').innerHTML=`<button class="cell z" data-n="0">0</button>`+
+ [3,2,1].flatMap(r=>Array.from({length:12},(_,c)=>c*3+r)).map(n=>`<button class="cell ${cls(n)}" style="--o:${n}" data-n="${n}">${n}</button>`).join('');
+
+let st=[],rot=0;
+function draw(){
+  const last=st[st.length-1],c=last?last.center:null,z=c===null?null:zone(c);
+  for(const n of W)$('k'+n).style.opacity=z&&!z.has(n)?.35:1;
+  for(const b of $('grid').children)b.classList.toggle('in',!!z&&z.has(+b.dataset.n));
+  if(c!==null){const t=-W.indexOf(c)*STEP;rot+=((t-rot)%360+540)%360-180;$('rot').style.transform=`rotate(${rot}deg)`}
+  $('arc').setAttribute('opacity',c===null?0:.95);
+  $('hubN').textContent=c===null?'–':c;
+  $('hubS').textContent=c===null?'İlk sayıyı gir':'±8 komşu · 17 sayı';
+  const rs=st.filter(s=>s.res),w=rs.filter(s=>s.res==='W').length;
+  $('sTur').textContent=st.length;
+  $('sHit').textContent=rs.length?Math.round(w/rs.length*100)+'%':'–';
+  let k=0;for(let i=rs.length-1;i>=0&&rs[i].res===rs[rs.length-1].res;i--)k++;
+  $('sSeri').textContent=rs.length?k+(rs[rs.length-1].res==='W'?'W':'L'):'–';
+  $('hcount').textContent=st.length?`— ${st.length} tur`:'';
+  $('hist').innerHTML=st.length?st.slice().reverse().map(s=>`<div class="chip ${cls(s.n)}" title="${s.res==='W'?'İsabet':s.res==='L'?'Iska':'İlk tur'}">${s.n}${s.res?`<i class="${s.res}">${s.res}</i>`:''}</div>`).join(''):'<p class="empty">Henüz tur yok.</p>';
+  $('undo').disabled=$('reset').disabled=!st.length;
+}
+function add(n){
+  const prev=st.length?st[st.length-1].center:null;
+  // Centre = the wheel's opposite side from the incoming number (18.5 pockets away), shifted 1-2 pockets either way.
+  const off=[16,17,20,21][Math.floor(Math.random()*4)];
+  st.push({n,center:W[(W.indexOf(n)+off+37)%37],res:prev===null?'':zone(prev).has(n)?'W':'L'});
+  draw();
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)add(+b.dataset.n)});
+$('undo').addEventListener('click',()=>{st.pop();draw()});
+$('reset').addEventListener('click',()=>{st=[];draw()});
+let buf='',tm;
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('appv').hidden)return;
+  if(/^\d$/.test(e.key)){buf=(buf+e.key).slice(-2);clearTimeout(tm);tm=setTimeout(()=>buf='',1500)}
+  else if(e.key==='Enter'&&buf!==''){e.preventDefault();if(+buf<=36)add(+buf);buf=''}
+  else if(e.key==='Backspace'&&!buf&&st.length){st.pop();draw()}
+});
+console.assert(zone(4).size===17&&zone(4).has(13)&&!zone(4).has(36),'zone');
+draw();
+}
+</script>
+<script src="nacl.js"></script>
+<script>
+{
+// License gate: same keys as the Windows app. Time comes from this site's server (HTTP Date header), never the phone clock.
+const PK=Uint8Array.from(atob("YF9UFIXZUL0q2y3PmCTO0bsPC386xripUxEke6zqhPc="),c=>c.charCodeAt(0));
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const norm=u=>String(u||'').trim().toLocaleLowerCase('tr');
+const OFF='İnternet bağlantısı gerekli. Bağlanıp tekrar dene.';
+function verify(user,key,now){
+  const p=String(key||'').trim().replace(/^ORB-/,'').split('.');const bad={ok:false,msg:'Lisans anahtarı geçersiz.'};
+  if(p.length!==2)return bad;let pl,sg;try{pl=b64u(p[0]);sg=b64u(p[1])}catch{return bad}
+  if(sg.length!==64||!nacl.sign.detached.verify(pl,sg,PK))return bad;
+  let d;try{d=JSON.parse(new TextDecoder().decode(pl))}catch{return bad}
+  if(norm(d.u)!==norm(user))return{ok:false,msg:'Bu anahtar bu kullanıcı adına ait değil.'};
+  if(!(d.e>now))return{ok:false,msg:'Lisans süresi doldu. Yeni anahtar için yöneticine başvur.'};
+  return{ok:true,user:d.u,expires:d.e};
+}
+let base=null,timer;
+async function sync(){
+  try{const r=await fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'});const t=Date.parse(r.headers.get('date'));base=t?{net:t,mono:performance.now()}:null}catch{base=null}
+}
+const now=()=>base&&base.net+(performance.now()-base.mono);
+const ls={get(){try{return JSON.parse(localStorage.getItem('orbit37-lic'))||{}}catch{return{}}},set(v){try{localStorage.setItem('orbit37-lic',JSON.stringify(v))}catch{}}};
+const L=document.getElementById('loginv'),A=document.getElementById('appv'),E=document.getElementById('e'),B=document.getElementById('b'),R=document.getElementById('r');
+function show(r){
+  clearTimeout(timer);
+  if(r.ok){
+    const left=r.expires-now(),mins=Math.ceil(left/6e4),days=Math.floor(mins/1440),h=Math.floor(mins/60),m=mins%60;
+    document.getElementById('lt').textContent=r.user+' · '+(days>0?days+' gün kaldı':h>0?h+' sa '+m+' dk kaldı':m+' dk kaldı');
+    L.hidden=true;A.hidden=false;timer=setTimeout(route,Math.min(left+1000,6e4));
+  }else{A.hidden=true;L.hidden=false;E.textContent=r.msg||'';R.hidden=r.msg!==OFF}
+}
+function route(){const t=now();if(!t)return show({ok:false,msg:OFF});const d=ls.get();show(d.user&&d.key?verify(d.user,d.key,t):{ok:false,msg:''})}
+document.getElementById('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();B.disabled=true;E.textContent='';await sync();
+  const u=document.getElementById('u').value,k=document.getElementById('k').value;
+  if(!now())show({ok:false,msg:OFF});else{const r=verify(u,k,now());if(r.ok)ls.set({user:u.trim(),key:k.trim()});show(r)}
+  B.disabled=false;
+});
+R.addEventListener('click',async()=>{R.disabled=true;await sync();route();R.disabled=false});
+// Phones pause pages in the background: re-sync on return and every 10 min.
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden){await sync();route()}});
+setInterval(async()=>{await sync();route()},6e5);
+(async()=>{await sync();route()})();
+}
+</script>
+</body>
+</html>
